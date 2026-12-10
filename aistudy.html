@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080b18" />
+  <meta name="description" content="A modern, student-friendly guide to AI concepts, useful tools, and quick knowledge checks." />
+  <title>AI Study Hub — Learn smarter with AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07130f;
+      --surface: rgba(15, 35, 28, .82);
+      --surface-2: #10251d;
+      --line: rgba(157, 213, 185, .15);
+      --text: #f1fbf5;
+      --muted: #9bb7a8;
+      --primary: #34d399;
+      --cyan: #2dd4bf;
+      --pink: #a7f3d0;
+      --success: #69e2b1;
+      --shadow: 0 24px 80px rgba(0,0,0,.34);
+      --radius: 24px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0; color: var(--text); background:
+        radial-gradient(ellipse at 12% 0%, rgba(16,185,129,.17), transparent 35%),
+        radial-gradient(ellipse at 88% 20%, rgba(45,212,191,.10), transparent 32%), var(--bg);
+      font-family: "DM Sans", sans-serif; line-height: 1.6; overflow-x: hidden;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1; opacity: .17;
+      background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size: 54px 54px; mask-image: linear-gradient(to bottom, black, transparent 78%);
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .container { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(18px); background: rgba(8,11,24,.76); border-bottom: 1px solid var(--line); }
+    .nav-wrap { height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-family: "Space Grotesk", sans-serif; font-weight: 700; letter-spacing: -.5px; }
+    .brand-mark { width: 37px; height: 37px; display: grid; place-items: center; border-radius: 12px; color: #080b18; font-weight: 800; background: linear-gradient(135deg, #2dd4bf, #34d399 60%, #a7f3d0); box-shadow: 0 5px 25px rgba(52,211,153,.34); }
+    .brand span:last-child { font-size: 17px; }
+    .nav-links { display: flex; align-items: center; gap: 30px; color: var(--muted); font-size: 13px; font-weight: 700; }
+    .nav-links a { transition: color .2s ease; }
+    .nav-links a:hover { color: white; }
+    .nav-cta, .btn-primary { border: 0; color: #090b18; font-weight: 800; background: linear-gradient(110deg, #2dd4bf, #34d399 60%, #a7f3d0); box-shadow: 0 8px 28px rgba(45,212,191,.20); }
+    .nav-cta { padding: 10px 17px; border-radius: 12px; font-size: 12px; }
+    .menu-toggle { display: none; border: 1px solid var(--line); background: var(--surface); color: white; border-radius: 10px; padding: 8px 11px; }
+    .hero { min-height: 650px; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 50px; padding: 78px 0 92px; position: relative; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; padding: 7px 12px; border: 1px solid rgba(52,211,153,.30); border-radius: 999px; color: #b7f7d8; background: rgba(52,211,153,.09); font-size: 11px; font-weight: 800; letter-spacing: 1.3px; text-transform: uppercase; }
+    .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--success); box-shadow: 0 0 0 5px rgba(105,226,177,.12); }
+    h1, h2, h3 { font-family: "Space Grotesk", sans-serif; line-height: 1.12; letter-spacing: -1.5px; }
+    h1 { font-size: clamp(46px, 6vw, 72px); margin: 24px 0 20px; max-width: 650px; }
+    .gradient-text { background: linear-gradient(100deg, #fff 8%, #86efac 48%, #5eead4 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero-copy { max-width: 540px; color: var(--muted); font-size: 16px; line-height: 1.8; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+    .btn { display: inline-flex; justify-content: center; align-items: center; gap: 9px; border-radius: 13px; padding: 14px 20px; font-size: 13px; font-weight: 800; transition: transform .2s, box-shadow .2s, border-color .2s; }
+    .btn:hover { transform: translateY(-3px); }
+    .btn-primary { min-width: 155px; }
+    .btn-secondary { border: 1px solid var(--line); color: var(--text); background: rgba(255,255,255,.035); }
+    .hero-note { display: flex; gap: 22px; margin-top: 35px; color: var(--muted); font-size: 11px; }
+    .hero-note strong { display: block; color: white; font: 700 19px "Space Grotesk", sans-serif; }
+    .hero-visual { min-height: 440px; position: relative; display: grid; place-items: center; }
+    .orb { position: absolute; width: 350px; height: 350px; border-radius: 50%; background: conic-gradient(from 90deg, rgba(84,217,232,.05), rgba(52,211,153,.34), rgba(167,243,208,.20), rgba(84,217,232,.05)); filter: blur(2px); animation: rotate 22s linear infinite; }
+    .orb::before { content: ""; position: absolute; inset: 22px; border-radius: inherit; border: 1px solid rgba(167,243,208,.20); box-shadow: inset 0 0 50px rgba(52,211,153,.13), 0 0 65px rgba(52,211,153,.12); }
+    .dashboard { width: min(390px, 100%); position: relative; z-index: 2; padding: 20px; border: 1px solid rgba(182,190,255,.2); border-radius: 24px; background: linear-gradient(145deg, rgba(20,49,38,.96), rgba(8,27,20,.94)); box-shadow: var(--shadow); transform: rotate(-3deg); animation: float 6s ease-in-out infinite; }
+    .dash-top { display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+    .live-tag { color: var(--success); background: rgba(105,226,177,.1); padding: 5px 8px; border-radius: 7px; }
+    .dash-title { font: 700 22px "Space Grotesk", sans-serif; margin: 22px 0 5px; }
+    .dash-sub { color: var(--muted); font-size: 11px; }
+    .progress-track { height: 7px; background: rgba(255,255,255,.08); border-radius: 20px; margin: 17px 0 22px; overflow: hidden; }
+    .progress-fill { width: 72%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #34d399, #2dd4bf); }
+    .dash-row { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 13px; margin-top: 9px; background: rgba(255,255,255,.025); }
+    .dash-icon { width: 35px; height: 35px; display: grid; place-items: center; border-radius: 10px; background: rgba(52,211,153,.15); font-size: 16px; }
+    .dash-row strong { display: block; font-size: 12px; }
+    .dash-row small { color: var(--muted); font-size: 10px; }
+    .dash-check { margin-left: auto; color: var(--success); font-size: 17px; }
+    .float-chip { position: absolute; z-index: 3; border: 1px solid var(--line); background: rgba(18,45,34,.94); box-shadow: var(--shadow); border-radius: 14px; padding: 11px 14px; font-size: 11px; animation: float 5s ease-in-out infinite; }
+    .chip-one { top: 48px; right: -5px; } .chip-two { bottom: 45px; left: -12px; animation-delay: -2s; }
+    .float-chip b { color: var(--cyan); font-size: 15px; display: block; }
+    .section { padding: 80px 0; }
+    .section-head { max-width: 650px; margin-bottom: 34px; }
+    .kicker { color: var(--cyan); font-size: 11px; font-weight: 800; letter-spacing: 1.8px; text-transform: uppercase; }
+    h2 { font-size: clamp(30px, 4vw, 43px); margin: 12px 0; }
+    .section-desc { color: var(--muted); margin: 0; font-size: 14px; }
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .feature-card, .panel, .tool-card { border: 1px solid var(--line); background: linear-gradient(145deg, rgba(19,43,33,.86), rgba(10,29,21,.88)); border-radius: var(--radius); }
+    .feature-card { padding: 23px; transition: transform .25s, border-color .25s, background .25s; }
+    .feature-card:hover, .tool-card:hover { transform: translateY(-6px); border-color: rgba(52,211,153,.48); background: linear-gradient(145deg, rgba(26,61,44,.92), rgba(14,19,39,.9)); }
+    .feature-icon { width: 43px; height: 43px; display: grid; place-items: center; border-radius: 13px; background: rgba(52,211,153,.13); font-size: 20px; margin-bottom: 19px; }
+    .feature-card h3 { font-size: 18px; margin: 0 0 9px; letter-spacing: -.5px; }
+    .feature-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
+    .tools-section { background: linear-gradient(180deg, transparent, rgba(14,44,31,.38), transparent); }
+    .tools-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 20px; }
+    .search-wrap { position: relative; width: min(420px, 100%); }
+    .search-wrap span { position: absolute; left: 15px; top: 11px; color: var(--muted); }
+    .search-input { width: 100%; border: 1px solid var(--line); background: rgba(12,34,25,.88); color: white; outline: 0; border-radius: 13px; padding: 12px 14px 12px 42px; font-size: 12px; }
+    .search-input:focus, .feedback-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(52,211,153,.12); }
+    .tool-count { color: var(--muted); font-size: 11px; }
+    .tool-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .tool-card { padding: 19px; display: flex; gap: 14px; transition: .25s; }
+    .tool-logo { width: 42px; height: 42px; flex: 0 0 42px; border-radius: 13px; display: grid; place-items: center; background: rgba(84,217,232,.1); font-size: 19px; }
+    .tool-info { min-width: 0; }
+    .tool-info h3 { font-size: 15px; letter-spacing: -.3px; margin: 1px 0 5px; }
+    .tool-info p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.65; }
+    .tool-tag { display: inline-block; margin-top: 9px; padding: 4px 8px; color: #b7f7d8; background: rgba(52,211,153,.10); border-radius: 6px; font-size: 9px; font-weight: 800; }
+    .empty-state { color: var(--muted); text-align: center; padding: 30px; border: 1px dashed var(--line); border-radius: 16px; grid-column: 1/-1; }
+    .quiz-layout { display: grid; grid-template-columns: .7fr 1.3fr; gap: 25px; align-items: start; }
+    .quiz-aside { padding: 28px; position: sticky; top: 105px; }
+    .quiz-aside .big-number { font: 700 52px "Space Grotesk", sans-serif; background: linear-gradient(100deg, var(--cyan), var(--primary)); color: transparent; background-clip: text; }
+    .quiz-aside p { color: var(--muted); font-size: 12px; }
+    .quiz-panel { padding: 27px; }
+    .quiz-topline { display: flex; justify-content: space-between; color: var(--muted); font-size: 11px; margin-bottom: 20px; }
+    .quiz-progress { height: 5px; background: rgba(255,255,255,.08); border-radius: 10px; overflow: hidden; margin-bottom: 25px; }
+    .quiz-progress div { height: 100%; width: 0; background: linear-gradient(90deg, #34d399, #2dd4bf); transition: width .3s; }
+    .question { padding: 0 0 20px; margin: 0 0 20px; border-bottom: 1px solid var(--line); }
+    .question:last-of-type { border: 0; }
+    .question h3 { font-size: 16px; letter-spacing: -.3px; margin: 0 0 14px; }
+    .option { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 11px; margin: 8px 0; color: #c4cbe0; font-size: 12px; cursor: pointer; transition: .2s; }
+    .option:hover { border-color: rgba(52,211,153,.55); background: rgba(52,211,153,.07); }
+    .option input { accent-color: var(--primary); }
+    .quiz-actions { display: flex; align-items: center; gap: 12px; }
+    .quiz-result { display: none; margin-top: 18px; padding: 16px; border-radius: 13px; background: rgba(105,226,177,.09); border: 1px solid rgba(105,226,177,.25); color: #c9f7e5; font-size: 13px; }
+    .feedback-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; align-items: center; }
+    .feedback-copy p { color: var(--muted); font-size: 13px; max-width: 450px; }
+    .feedback-form { padding: 25px; }
+    .feedback-input { display: block; width: 100%; border: 1px solid var(--line); border-radius: 11px; background: rgba(5,20,14,.48); color: white; padding: 12px 14px; outline: 0; margin: 10px 0; font-size: 12px; }
+    .form-note { min-height: 20px; color: var(--success); font-size: 11px; }
+    footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted); font-size: 11px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @keyframes rotate { to { transform: rotate(360deg); } }
+    @keyframes float { 0%,100% { translate: 0 0; } 50% { translate: 0 -12px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } .reveal { opacity: 1; transform: none; } }
+    @media (max-width: 850px) {
+      .hero { grid-template-columns: 1fr; padding-top: 65px; gap: 25px; }
+      .hero-visual { min-height: 410px; }
+      .feature-grid { grid-template-columns: 1fr 1fr; }
+      .quiz-layout { grid-template-columns: 1fr; }
+      .quiz-aside { position: static; }
+      .feedback-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 620px) {
+      .container { width: min(100% - 30px, 1120px); }
+      .nav-wrap { height: 66px; }
+      .menu-toggle { display: block; }
+      .nav-cta { display: none; }
+      .nav-links { display: none; position: absolute; top: 66px; left: 0; right: 0; padding: 18px 22px 22px; background: rgba(8,11,24,.97); border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 17px; }
+      .nav-links.open { display: flex; }
+      h1 { font-size: 47px; }
+      .hero { min-height: auto; padding: 58px 0 55px; }
+      .hero-copy { font-size: 14px; }
+      .hero-visual { min-height: 360px; }
+      .orb { width: 290px; height: 290px; }
+      .dashboard { width: min(340px, 94%); }
+      .chip-one { right: -2px; top: 12px; } .chip-two { left: -3px; bottom: 14px; }
+      .section { padding: 60px 0; }
+      .feature-grid, .tool-grid { grid-template-columns: 1fr; }
+      .tools-toolbar { align-items: flex-start; flex-direction: column; }
+      .quiz-panel, .quiz-aside, .feedback-form { padding: 19px; }
+      .hero-note { gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home" aria-label="AI Study Hub home"><span class="brand-mark">AI</span><span>study<span class="gradient-text">hub.</span></span></a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#learn">Learn</a><a href="#tools">AI tools</a><a href="#quiz">Knowledge check</a><a href="#feedback">Feedback</a>
+      </nav>
+      <a class="nav-cta" href="#learn">Start learning ↗</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="container hero" id="home">
+      <div class="hero-content">
+        <div class="eyebrow"><span class="pulse"></span> Your student-friendly AI companion</div>
+        <h1>Make AI your <span class="gradient-text">learning</span> advantage.</h1>
+        <p class="hero-copy">Understand the essentials of artificial intelligence, discover tools that make student life easier, and test what you know — all in one simple place.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#learn">Explore the hub <span>↗</span></a>
+          <a class="btn btn-secondary" href="#quiz">Take the quick quiz <span>→</span></a>
+        </div>
+        <div class="hero-note">
+          <div><strong>03</strong> Core concepts</div>
+          <div><strong>04+</strong> Useful tools</div>
+          <div><strong>05</strong> Quick questions</div>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="Illustration of a study dashboard">
+        <div class="orb"></div>
+        <div class="float-chip chip-one">✦ Study smarter<b>Not harder</b></div>
+        <div class="float-chip chip-two">⚡ Your learning pace<b>Own it</b></div>
+        <div class="dashboard">
+          <div class="dash-top"><span>Learning dashboard</span><span class="live-tag">● READY</span></div>
+          <div class="dash-title">Your AI journey</div>
+          <div class="dash-sub">A little progress every day adds up.</div>
+          <div class="progress-track"><div class="progress-fill"></div></div>
+          <div class="dash-row"><div class="dash-icon">🧠</div><div><strong>Understand AI</strong><small>Start with the foundations</small></div><span class="dash-check">✓</span></div>
+          <div class="dash-row"><div class="dash-icon">🛠️</div><div><strong>Explore useful tools</strong><small>Find the right tool for each task</small></div><span class="dash-check">↗</span></div>
+          <div class="dash-row"><div class="dash-icon">🎯</div><div><strong>Check your knowledge</strong><small>Practice and improve</small></div><span class="dash-check">→</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="learn">
+      <div class="section-head reveal">
+        <div class="kicker">01 / The foundations</div>
+        <h2>AI, made <span class="gradient-text">easy to understand.</span></h2>
+        <p class="section-desc">Start with three ideas that explain much of what people mean when they talk about AI today.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card reveal"><div class="feature-icon">🤖</div><h3>Artificial Intelligence</h3><p>Computer systems designed to perform tasks that typically require human-like abilities, such as recognising patterns, understanding language, and solving problems.</p></article>
+        <article class="feature-card reveal"><div class="feature-icon">📈</div><h3>Machine Learning</h3><p>A field within AI where systems learn patterns from data and use those patterns to make predictions or decisions, rather than following only fixed instructions.</p></article>
+        <article class="feature-card reveal"><div class="feature-icon">✨</div><h3>Generative AI</h3><p>A type of AI that can generate new content — such as text, images, audio, and code — based on instructions called prompts.</p></article>
+      </div>
+    </section>
+
+    <section class="section tools-section" id="tools">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="kicker">02 / Your toolkit</div>
+          <h2>Good tools. <span class="gradient-text">Better workflow.</span></h2>
+          <p class="section-desc">Explore a few AI-powered tools that can support research, revision, coding, and presentations. Always verify important information.</p>
+        </div>
+        <div class="tools-toolbar reveal">
+          <div class="search-wrap"><span>⌕</span><input class="search-input" id="search" type="search" placeholder="Search by tool or task..." aria-label="Search AI tools"></div>
+          <div class="tool-count" id="toolCount">4 tools to explore</div>
+        </div>
+        <div class="tool-grid" id="toolList"></div>
+      </div>
+    </section>
+
+    <section class="section container" id="quiz">
+      <div class="section-head reveal">
+        <div class="kicker">03 / Put it to the test</div>
+        <h2>What do you <span class="gradient-text">know so far?</span></h2>
+        <p class="section-desc">Five quick questions. Choose one answer for each, then check your score.</p>
+      </div>
+      <div class="quiz-layout">
+        <aside class="panel quiz-aside reveal">
+          <div class="kicker">Quick challenge</div>
+          <div class="big-number">05<span style="font-size:20px"> Qs</span></div>
+          <h3 style="font-size:20px;margin:0">Small steps build knowledge.</h3>
+          <p>Take your time. Your score appears as soon as you submit your answers.</p>
+          <div style="border-top:1px solid var(--line);padding-top:15px;color:var(--muted);font-size:11px">✦ No timer · Instant result · Try again anytime</div>
+        </aside>
+        <div class="panel quiz-panel reveal">
+          <div class="quiz-topline"><span>AI FUNDAMENTALS</span><span id="answeredCount">0 / 5 answered</span></div>
+          <div class="quiz-progress"><div id="quizProgress"></div></div>
+          <form id="quizForm">
+            <div class="question"><h3>1. What does AI stand for?</h3>
+              <label class="option"><input type="radio" name="q1" value="0"> Automated Internet</label>
+              <label class="option"><input type="radio" name="q1" value="1"> Artificial Intelligence</label>
+              <label class="option"><input type="radio" name="q1" value="0"> Advanced Interface</label>
+            </div>
+            <div class="question"><h3>2. Which field helps computers learn patterns from data?</h3>
+              <label class="option"><input type="radio" name="q2" value="1"> Machine Learning</label>
+              <label class="option"><input type="radio" name="q2" value="0"> Word Processing</label>
+              <label class="option"><input type="radio" name="q2" value="0"> File Compression</label>
+            </div>
+            <div class="question"><h3>3. What do we call the instruction given to an AI tool?</h3>
+              <label class="option"><input type="radio" name="q3" value="0"> Password</label>
+              <label class="option"><input type="radio" name="q3" value="1"> Prompt</label>
+              <label class="option"><input type="radio" name="q3" value="0"> Folder</label>
+            </div>
+            <div class="question"><h3>4. Should you verify AI-generated facts before using them?</h3>
+              <label class="option"><input type="radio" name="q4" value="1"> Yes, important details should be checked</label>
+              <label class="option"><input type="radio" name="q4" value="0"> No, AI is always correct</label>
+            </div>
+            <div class="question"><h3>5. Which language adds interactivity to a webpage?</h3>
+              <label class="option"><input type="radio" name="q5" value="0"> HTML</label>
+              <label class="option"><input type="radio" name="q5" value="1"> JavaScript</label>
+              <label class="option"><input type="radio" name="q5" value="0"> CSS</label>
+            </div>
+            <div class="quiz-actions"><button class="btn btn-primary" type="submit">Check my score ↗</button><button class="btn btn-secondary" type="button" id="resetQuiz">Reset</button></div>
+          </form>
+          <div class="quiz-result" id="quizResult" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="feedback">
+      <div class="feedback-layout">
+        <div class="feedback-copy reveal">
+          <div class="kicker">04 / Make it better</div>
+          <h2>Your feedback helps this hub <span class="gradient-text">grow.</span></h2>
+          <p>Have a suggestion or spotted something that could be clearer? Share your thoughts using the form.</p>
+          <div style="color:var(--muted);font-size:11px;margin-top:22px">✦ This demo confirms your message in the browser. It does not send or store submissions on a server.</div>
+        </div>
+        <form class="panel feedback-form reveal" id="feedbackForm">
+          <label for="uname" style="font-size:11px;color:var(--muted)">Your name</label>
+          <input class="feedback-input" id="uname" type="text" placeholder="Enter your name" required maxlength="60">
+          <label for="uemail" style="font-size:11px;color:var(--muted)">Email address</label>
+          <input class="feedback-input" id="uemail" type="email" placeholder="you@example.com" required>
+          <label for="message" style="font-size:11px;color:var(--muted)">Your feedback</label>
+          <input class="feedback-input" id="message" type="text" placeholder="Tell us what you think..." required maxlength="500">
+          <button class="btn btn-primary" type="submit" style="width:100%;margin-top:8px">Send feedback ↗</button>
+          <div class="form-note" id="formMsg" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner"><div class="brand"><span class="brand-mark" style="width:28px;height:28px;border-radius:9px;font-size:11px">AI</span><span>study<span class="gradient-text">hub.</span></span></div><div>Learn with curiosity. Use AI responsibly. © <span id="year"></span> AI Study Hub</div><a href="#home">Back to top ↑</a></div>
+  </footer>
+
+  <script>
+    const tools = [
+      { name: "NotebookLM", icon: "📚", category: "Research & revision", desc: "Work with your own source material to create summaries, study guides, and audio overviews.", tags: ["Notes", "Research"] },
+      { name: "GitHub Copilot", icon: "⌨️", category: "Coding assistant", desc: "Get coding suggestions and explanations while you work in supported development environments.", tags: ["Coding", "Debugging"] },
+      { name: "Gamma", icon: "🎨", category: "Presentations", desc: "Turn an outline or an idea into a polished presentation, document, or simple webpage.", tags: ["Slides", "Design"] },
+      { name: "Perplexity", icon: "🔎", category: "AI search", desc: "Explore questions with web-based answers and linked sources that you can inspect.", tags: ["Research", "Sources"] }
+    ];
+
+    const toolList = document.getElementById("toolList");
+    const search = document.getElementById("search");
+    function renderTools(query = "") {
+      const q = query.trim().toLowerCase();
+      const filtered = tools.filter(tool =>
+        [tool.name, tool.category, tool.desc, ...tool.tags].join(" ").toLowerCase().includes(q)
+      );
+      toolList.innerHTML = filtered.length ? filtered.map(tool => `
+        <article class="tool-card">
+          <div class="tool-logo">${tool.icon}</div>
+          <div class="tool-info"><h3>${tool.name}</h3><p>${tool.desc}</p><span class="tool-tag">${tool.category}</span></div>
+        </article>`).join("") : `<div class="empty-state">No matching tools found. Try another search.</div>`;
+      document.getElementById("toolCount").textContent = `${filtered.length} ${filtered.length === 1 ? "tool" : "tools"} found`;
+    }
+    search.addEventListener("input", e => renderTools(e.target.value));
+    renderTools();
+
+    const quizForm = document.getElementById("quizForm");
+    const result = document.getElementById("quizResult");
+    const quizProgress = document.getElementById("quizProgress");
+    const answeredCount = document.getElementById("answeredCount");
+    function updateQuizProgress() {
+      const answered = new Set([...quizForm.querySelectorAll('input[type="radio"]:checked')].map(input => input.name)).size;
+      answeredCount.textContent = `${answered} / 5 answered`;
+      quizProgress.style.width = `${answered * 20}%`;
+    }
+    quizForm.addEventListener("change", updateQuizProgress);
+    quizForm.addEventListener("submit", event => {
+      event.preventDefault();
+      const answers = [...quizForm.querySelectorAll('input[type="radio"]:checked')];
+      if (answers.length !== 5) {
+        result.style.display = "block";
+        result.textContent = `You've answered ${answers.length} of 5 questions. Complete the remaining questions to see your score.`;
+        result.style.background = "rgba(52,211,153,.09)";
+        result.style.borderColor = "rgba(52,211,153,.25)";
+        result.style.color = "#c9f7e5";
+        return;
+      }
+      const score = answers.reduce((total, answer) => total + Number(answer.value), 0);
+      const message = score === 5 ? "Excellent work — you've mastered this quick check!" : score >= 3 ? "Good effort! Review the concepts and give it another try." : "Keep learning. Revisit the foundations and try again!";
+      result.style.display = "block";
+      result.style.background = "rgba(105,226,177,.09)";
+      result.style.borderColor = "rgba(105,226,177,.25)";
+      result.style.color = "#c9f7e5";
+      result.innerHTML = `<strong>Your score: ${score} / 5</strong><br>${message}`;
+    });
+    document.getElementById("resetQuiz").addEventListener("click", () => {
+      quizForm.reset(); result.style.display = "none"; updateQuizProgress();
+    });
+
+    document.getElementById("feedbackForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const name = document.getElementById("uname").value.trim();
+      document.getElementById("formMsg").textContent = `Thanks, ${name}! Your message is ready, but this demo does not transmit submissions.`;
+      event.target.reset();
+    });
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    menuToggle.addEventListener("click", () => {
+      const open = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(open));
+      menuToggle.textContent = open ? "✕" : "☰";
+    });
+    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      navLinks.classList.remove("open"); menuToggle.setAttribute("aria-expanded", "false"); menuToggle.textContent = "☰";
+    }));
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add("visible"); observer.unobserve(entry.target); }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
